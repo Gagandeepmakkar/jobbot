@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L6 Hard</title>
+<style>
+body{font:15px sans-serif;max-width:640px;margin:30px auto}
+.q{font-weight:600;margin:14px 0 4px}input,textarea{width:100%;padding:8px}
+.sec-head{background:#1a237e;color:#fff;padding:10px;cursor:pointer;font-weight:600;margin-top:8px}
+.sec-body{padding:10px;border:1px solid #ddd}[hidden]{display:none}
+.rs{margin:14px 0}.rs-label{display:block;font-weight:600;margin-bottom:4px}
+.select__control{display:flex;align-items:center;border:1px solid #aaa;border-radius:4px;padding:2px 6px;min-height:38px;position:relative}
+.select__value-container{flex:1;position:relative}.select__input{border:0;outline:0;width:60px}
+.select__menu{position:absolute;left:0;right:0;background:#fff;border:1px solid #aaa;z-index:10}
+.select__option{padding:8px;cursor:pointer}.select__indicators{margin-left:auto}.icon-button{border:0;background:0}
+</style>
+</head><body>
+<h1>Level 6 — Everything at once</h1>
+<form>
+  <!-- tricky label + text -->
+  <div class="q">First name</div><input id="firstName" type="text">
+  <input id="email" type="email" aria-label="Email address">
+
+  <!-- react-select inside a collapsed section -->
+  <div class="sec-head" aria-expanded="false" data-target="s1">▸ Work Eligibility</div>
+  <div class="sec-body" id="s1" hidden>
+    <div id="m-auth"></div>
+    <div id="m-sponsor"></div>
+  </div>
+
+  <!-- native select + radios -->
+  <label for="country" class="q">Country</label>
+  <select id="country"><option>Select</option><option>India</option><option>United States</option></select>
+
+  <div class="q">How did you hear about this role?</div>
+  <input id="source" type="text">
+
+  <!-- file upload (can't auto-fill, must be surfaced) -->
+  <div class="q">Upload your resume</div>
+  <input id="resume" type="file">
+
+  <!-- genuinely unknown -> must be asked, not filled -->
+  <div class="q">What is your communication preference?</div>
+  <div id="m-comm"></div>
+
+  <button type="submit">Submit application</button>
+</form>
+<script src="reactselect.js"></script>
+<script>
+  makeSelect(document.getElementById("m-auth"), {id:"auth", label:"Are you legally authorized to work in the country to which you are applying?", options:["Yes, I am legally authorized to work","No"]});
+  makeSelect(document.getElementById("m-sponsor"), {id:"sponsor", label:"Will you require sponsorship?", options:["Yes","No, I will not need sponsorship"]});
+  makeSelect(document.getElementById("m-comm"), {id:"comm", label:"What is your communication preference?", options:["Email","Phone","SMS"]});
+  document.querySelectorAll(".sec-head").forEach((h)=>h.addEventListener("click",()=>{
+    const b=document.getElementById(h.dataset.target);const o=h.getAttribute("aria-expanded")==="true";
+    h.setAttribute("aria-expanded",o?"false":"true");b.hidden=o;
+  }));
+</script>
+</body></html>

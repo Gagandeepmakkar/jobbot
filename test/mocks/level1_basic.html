@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L1 Basic</title>
+<style>body{font:15px sans-serif;max-width:600px;margin:30px auto}label{display:block;margin:14px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:8px}</style>
+</head><body>
+<h1>Level 1 — Basic native controls</h1>
+<form>
+  <label for="firstName">First name</label>
+  <input id="firstName" type="text">
+
+  <label for="lastName">Last name</label>
+  <input id="lastName" type="text">
+
+  <label for="email">Email address</label>
+  <input id="email" type="email">
+
+  <label for="phone">Mobile number</label>
+  <input id="phone" type="tel">
+
+  <label for="country">Country</label>
+  <select id="country"><option>Select</option><option>India</option><option>United States</option><option>United Kingdom</option></select>
+
+  <fieldset>
+    <legend>Are you legally authorized to work?</legend>
+    <label><input type="radio" name="authorized" value="Yes"> Yes</label>
+    <label><input type="radio" name="authorized" value="No"> No</label>
+  </fieldset>
+
+  <label><input type="checkbox" id="agree"> I agree to the terms and conditions</label>
+
+  <label for="about">Tell us about yourself</label>
+  <textarea id="about" rows="3"></textarea>
+
+  <button type="submit">Submit</button>
+</form>
+</body></html>

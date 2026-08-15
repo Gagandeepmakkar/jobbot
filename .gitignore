@@ -1,0 +1,21 @@
+# secrets — never commit
+.env
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# node / tests
+node_modules/
+
+# runtime data safety artifacts
+*.corrupt
+*.tmp
+
+# your personal data — never pushed (public repo). Templates (*.example.json) are
+# committed so a fresh clone has a starting point.
+data/profile.json
+data/answers.json
+data/resume.pdf

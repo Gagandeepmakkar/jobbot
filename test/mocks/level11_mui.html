@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L11 MUI</title>
+<style>
+body{font:15px sans-serif;max-width:600px;margin:30px auto}
+label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:8px}
+.MuiSelect-select{padding:10px;border:1px solid #999;border-radius:4px;cursor:pointer;background:#fff}
+.mui-menu{position:absolute;background:#fff;border:1px solid #999;z-index:20;min-width:220px}
+.MuiMenuItem-root{padding:8px;cursor:pointer}.MuiMenuItem-root:hover{background:#eef}
+</style>
+</head><body>
+<h1>Level 11 — MUI / ARIA listbox (Hired, Dice, Instahyre, Toptal style)</h1>
+<form>
+  <label for="firstName">First name</label>
+  <input id="firstName" type="text">
+
+  <label id="edu-label">Highest Level of Education</label>
+  <div id="edu" class="MuiSelect-select" role="button" aria-haspopup="listbox"
+    aria-labelledby="edu-label" tabindex="0"><span class="txt">Select</span></div>
+</form>
+<script>
+  function makeMUI(el, options) {
+    let menu = null;
+    function open() {
+      if (menu) return;
+      el.setAttribute("aria-expanded", "true");
+      menu = document.createElement("div");
+      menu.className = "mui-menu";
+      const r = el.getBoundingClientRect();
+      menu.style.top = (r.bottom + window.scrollY) + "px";
+      menu.style.left = (r.left + window.scrollX) + "px";
+      const ul = document.createElement("ul");
+      ul.setAttribute("role", "listbox");
+      options.forEach((opt) => {
+        const li = document.createElement("li");
+        li.className = "MuiMenuItem-root";
+        li.setAttribute("role", "option");
+        li.textContent = opt;
+        li.addEventListener("click", () => {
+          el.querySelector(".txt").textContent = opt;
+          el.dataset.value = opt;
+          close();
+        });
+        ul.appendChild(li);
+      });
+      menu.appendChild(ul);
+      document.body.appendChild(menu);
+    }
+    function close() { if (menu) menu.remove(); menu = null; el.setAttribute("aria-expanded", "false"); }
+    el.addEventListener("mousedown", () => (menu ? close() : open()));
+    document.addEventListener("mousedown", (e) => { if (menu && !el.contains(e.target) && !menu.contains(e.target)) close(); });
+  }
+  makeMUI(document.getElementById("edu"), ["High School", "Bachelor's Degree", "Master's Degree", "PhD"]);
+</script>
+</body></html>

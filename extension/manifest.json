@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Jobbot — Auto Form Filler",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Fills job application forms using your saved profile and answers.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://localhost:8777/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Jobbot"
+  }
+}

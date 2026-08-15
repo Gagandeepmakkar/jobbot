@@ -1,0 +1,32 @@
+{
+  "full_name": "",
+  "first_name": "",
+  "last_name": "",
+  "email": "",
+  "phone": "",
+  "location": { "city": "", "state": "", "country": "", "postal_code": "" },
+  "links": { "linkedin": "", "github": "", "portfolio": "" },
+  "work_authorization": { "authorized_to_work": "", "require_sponsorship": "" },
+  "current_role": "",
+  "years_experience": "",
+  "notice_period": "",
+  "current_ctc": "",
+  "expected_ctc": "",
+  "summary": "",
+  "skills": [],
+  "experience": [
+    {
+      "company": "",
+      "title": "",
+      "start": "",
+      "end": "",
+      "start_month": "",
+      "start_month_num": "",
+      "start_year": "",
+      "end_month": "",
+      "end_month_num": "",
+      "end_year": ""
+    }
+  ],
+  "education": [{ "institution": "", "degree": "", "year": "", "gpa": "" }]
+}

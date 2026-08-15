@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L2 Labels</title>
+<style>body{font:15px sans-serif;max-width:600px;margin:30px auto}.q{font-weight:600;margin:14px 0 4px}input,textarea{width:100%;padding:8px}</style>
+</head><body>
+<h1>Level 2 — Tricky label associations</h1>
+<form>
+  <!-- label as preceding sibling div (SuccessFactors style) -->
+  <div class="q">First name</div>
+  <input id="firstName" type="text">
+
+  <!-- aria-label only -->
+  <input id="email" type="email" aria-label="Email address">
+
+  <!-- aria-labelledby -->
+  <span id="lbl-phone">Mobile number</span>
+  <input id="phone" type="tel" aria-labelledby="lbl-phone">
+
+  <!-- placeholder only -->
+  <input id="linkedin" type="url" placeholder="LinkedIn profile URL">
+
+  <!-- label wraps input -->
+  <label>Expected annual compensation
+    <input id="salary" type="text">
+  </label>
+
+  <button type="submit">Submit</button>
+</form>
+</body></html>

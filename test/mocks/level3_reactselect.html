@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L3 react-select</title>
+<style>
+body{font:15px sans-serif;max-width:600px;margin:30px auto}
+.rs{margin:16px 0}.rs-label{display:block;font-weight:600;margin-bottom:4px}
+.select__control{display:flex;align-items:center;border:1px solid #aaa;border-radius:4px;padding:2px 6px;min-height:38px;position:relative}
+.select__value-container{flex:1;position:relative}
+.select__input{border:0;outline:0;width:60px}
+.select__menu{position:absolute;left:0;right:0;background:#fff;border:1px solid #aaa;z-index:10;max-height:200px;overflow:auto}
+.select__option{padding:8px;cursor:pointer}.select__option:hover{background:#eef}
+.select__indicators{margin-left:auto}.icon-button{border:0;background:0;cursor:pointer}
+</style>
+</head><body>
+<h1>Level 3 — react-select custom dropdowns</h1>
+<form>
+  <div id="m-auth"></div>
+  <div id="m-sponsor"></div>
+  <div id="m-education"></div>
+  <div id="m-comm"></div>
+  <button type="submit">Submit</button>
+</form>
+<script src="reactselect.js"></script>
+<script>
+  makeSelect(document.getElementById("m-auth"), {id:"auth", label:"Are you legally authorized to work in the country to which you are applying?", options:["Yes, I am legally authorized to work","No, I am not authorized"]});
+  makeSelect(document.getElementById("m-sponsor"), {id:"sponsor", label:"In the future, will you require sponsorship?", options:["Yes, I will need sponsorship","No, I will not need sponsorship"]});
+  makeSelect(document.getElementById("m-education"), {id:"education", label:"Highest Level of Education", options:["High School","Bachelor's Degree","Master's Degree","PhD"]});
+  makeSelect(document.getElementById("m-comm"), {id:"comm", label:"What is your communication preference?", options:["Email","Phone","SMS"]});
+</script>
+</body></html>

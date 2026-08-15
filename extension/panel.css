@@ -1,0 +1,130 @@
+#jobbot-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  color: #111;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  z-index: 2147483647;
+}
+#jobbot-panel .jb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #111827;
+  color: #fff;
+  border-radius: 12px 12px 0 0;
+  font-weight: 600;
+}
+#jobbot-panel .jb-head button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+#jobbot-panel .jb-body { padding: 12px; }
+#jobbot-panel .jb-primary {
+  width: 100%;
+  padding: 10px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#jobbot-panel .jb-primary:hover { background: #1d4ed8; }
+#jobbot-panel .jb-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+  color: #374151;
+}
+#jobbot-panel .jb-status {
+  margin: 8px 0;
+  color: #6b7280;
+  min-height: 16px;
+}
+#jobbot-panel .jb-log {
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 6px 0;
+  padding: 6px 8px;
+  background: #0b1020;
+  border-radius: 6px;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #cbd5e1;
+}
+#jobbot-panel .jb-log:empty { display: none; }
+#jobbot-panel .jb-logline { white-space: pre-wrap; word-break: break-word; }
+#jobbot-panel .jb-log-ok { color: #4ade80; }
+#jobbot-panel .jb-log-warn { color: #fbbf24; }
+#jobbot-panel .jb-log-think { color: #60a5fa; }
+#jobbot-panel .jb-unknown {
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 0;
+}
+#jobbot-panel .jb-q { font-weight: 600; margin-bottom: 4px; }
+#jobbot-panel .jb-opts { color: #9ca3af; font-size: 11px; margin-bottom: 6px; }
+#jobbot-panel .jb-row { display: flex; gap: 6px; }
+#jobbot-panel .jb-answer {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#jobbot-panel .jb-save {
+  padding: 6px 10px;
+  background: #059669;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#jobbot-panel .jb-save:disabled { background: #9ca3af; cursor: default; }
+#jobbot-panel .jb-optbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+#jobbot-panel .jb-optbtn {
+  padding: 6px 10px;
+  background: #eef2ff;
+  color: #1e3a8a;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+#jobbot-panel .jb-optbtn:hover { background: #e0e7ff; }
+#jobbot-panel .jb-optbtn:disabled { opacity: 0.5; cursor: default; }
+#jobbot-panel .jb-notes-wrap {
+  margin-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 10px;
+}
+#jobbot-panel .jb-notes {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+  margin-bottom: 6px;
+}
+#jobbot-panel .jb-done { opacity: 0.65; }
+#jobbot-panel .jb-saved-tag { color: #059669; font-size: 11px; font-weight: 600; }

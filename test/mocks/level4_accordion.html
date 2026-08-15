@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L4 Accordion</title>
+<style>
+body{font:15px sans-serif;max-width:600px;margin:30px auto}
+.sec-head{background:#1a237e;color:#fff;padding:10px;cursor:pointer;font-weight:600;margin-top:8px}
+.sec-body{padding:10px;border:1px solid #ddd}
+label{display:block;margin:10px 0 4px;font-weight:600}input{width:100%;padding:8px}
+[hidden]{display:none}
+</style>
+</head><body>
+<h1>Level 4 — Collapsed sections hide fields</h1>
+<form>
+  <div class="sec-head" aria-expanded="false" data-target="s1">▸ Personal Information</div>
+  <div class="sec-body" id="s1" hidden>
+    <label for="firstName">First name</label>
+    <input id="firstName" type="text">
+    <label for="email">Email address</label>
+    <input id="email" type="email">
+  </div>
+
+  <div class="sec-head" aria-expanded="false" data-target="s2">▸ Job-Specific Information</div>
+  <div class="sec-body" id="s2" hidden>
+    <label for="notice">What is your notice period?</label>
+    <input id="notice" type="text">
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+<script>
+  // clicking a header toggles its section + aria-expanded (typical accordion)
+  document.querySelectorAll(".sec-head").forEach((h) => {
+    h.addEventListener("click", () => {
+      const body = document.getElementById(h.dataset.target);
+      const open = h.getAttribute("aria-expanded") === "true";
+      h.setAttribute("aria-expanded", open ? "false" : "true");
+      body.hidden = open;
+    });
+  });
+</script>
+</body></html>

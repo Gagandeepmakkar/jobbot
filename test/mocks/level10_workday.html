@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L10 Workday</title>
+<style>
+body{font:15px sans-serif;max-width:600px;margin:30px auto}
+label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:8px}
+.wd-btn{width:100%;text-align:left;padding:10px;border:1px solid #999;border-radius:4px;background:#fff;cursor:pointer}
+.wd-menu{position:absolute;background:#fff;border:1px solid #999;max-height:200px;overflow:auto;z-index:20;min-width:200px}
+.wd-opt{padding:8px;cursor:pointer}.wd-opt:hover{background:#eef}
+</style>
+</head><body>
+<h1>Level 10 — Workday-style dropdowns (data-automation-id)</h1>
+<form>
+  <label for="firstName">First Name</label>
+  <input id="firstName" type="text" data-automation-id="legalNameSection_firstName">
+
+  <label id="country-label">Country</label>
+  <button type="button" class="wd-btn" data-automation-id="selectinput"
+    aria-haspopup="listbox" aria-expanded="false" aria-labelledby="country-label" id="country">
+    <span class="txt">Select One</span>
+  </button>
+</form>
+<script>
+  function makeWD(btn, options) {
+    let menu = null;
+    function open() {
+      if (menu) return;
+      btn.setAttribute("aria-expanded", "true");
+      menu = document.createElement("div");
+      menu.className = "wd-menu";
+      const r = btn.getBoundingClientRect();
+      menu.style.top = (r.bottom + window.scrollY) + "px";
+      menu.style.left = (r.left + window.scrollX) + "px";
+      const ul = document.createElement("ul");
+      ul.setAttribute("role", "listbox");
+      options.forEach((opt) => {
+        const li = document.createElement("li");
+        li.className = "wd-opt";
+        li.setAttribute("role", "option");
+        li.setAttribute("data-automation-id", "promptOption");
+        li.setAttribute("data-automation-label", opt);
+        li.textContent = opt;
+        li.addEventListener("click", () => {
+          btn.querySelector(".txt").textContent = opt;
+          btn.dataset.value = opt;
+          close();
+        });
+        ul.appendChild(li);
+      });
+      menu.appendChild(ul);
+      document.body.appendChild(menu);
+    }
+    function close() { if (menu) menu.remove(); menu = null; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("mousedown", () => (menu ? close() : open()));
+    document.addEventListener("mousedown", (e) => { if (menu && !btn.contains(e.target) && !menu.contains(e.target)) close(); });
+  }
+  makeWD(document.getElementById("country"), ["India", "United States", "United Kingdom", "Canada"]);
+</script>
+</body></html>
